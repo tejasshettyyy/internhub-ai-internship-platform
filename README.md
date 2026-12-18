@@ -8,8 +8,6 @@ InternHub is an AI-powered internship management platform designed to connect st
 
 **Website:** https://internhub-sepia.vercel.app/
 
-**AI Career Lab:** https://internhub-sepia.vercel.app/career-lab
-
 ## Features
 
 ### Student Dashboard
