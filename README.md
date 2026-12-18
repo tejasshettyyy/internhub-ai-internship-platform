@@ -1,80 +1,161 @@
-# InternHub — AI-Powered Internship Platform
+# InternHub – AI-Powered Internship Platform
 
-A Next.js + React + Tailwind CSS application for internship discovery, application tracking and AI-assisted resume feedback.
+**Discover opportunities. Build skills. Launch your career.**
 
-## Included
+InternHub is an AI-powered internship management platform designed to connect students with relevant internship opportunities. It helps students discover internships, manage applications, track their progress and receive AI-driven career guidance.
 
-- Responsive landing page and student workspace
-- Dashboard with opportunity, application and profile overview
-- Internship search and filters (sample listings included)
-- Save internships and quick-apply flow
-- Application tracker with status updates
-- Student profile editor
-- AI resume/skills analysis through a server-side Gemini API route
-- Supabase email/password sign-up and login
-- Supabase PostgreSQL schema with Row Level Security policies
-- Context API state management, React hooks, reusable components and Next.js App Router
+## Live Demo
 
-## Requirements
+**Website:** https://internhub-sepia.vercel.app/
 
-- Node.js 20.9 or later
-- npm
-- A Supabase project (for real authentication)
-- A Gemini API key (for live AI analysis)
+**AI Career Lab:** https://internhub-sepia.vercel.app/career-lab
 
-## Run locally
+## Features
+
+### Student Dashboard
+- Personalised student dashboard.
+- Internship application overview.
+- Recommended internship opportunities.
+- Profile completion tracking.
+
+### Internship Discovery
+- Browse internship opportunities.
+- Explore roles across companies.
+- View internship details, skills and stipend information.
+- Discover opportunities relevant to career interests.
+
+### AI Career Lab
+Powered by Google Gemini AI.
+
+- AI-powered resume analysis.
+- Technical skill assessment.
+- Skill-gap identification.
+- Career improvement recommendations.
+- Internship role suggestions.
+
+### Application Management
+- Track internship applications.
+- Monitor application progress.
+- Manage saved opportunities.
+
+### Authentication
+- Student authentication using Supabase.
+- User profile management.
+- Database-backed user information.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Frontend framework |
+| React | UI development |
+| Tailwind CSS | Styling |
+| JavaScript / TypeScript | Application logic |
+| Supabase | Database and authentication |
+| PostgreSQL | Relational database |
+| Google Gemini AI | AI-powered career analysis |
+| Git & GitHub | Version control |
+| Vercel | Deployment and hosting |
+
+## Project Structure
+
+```text
+internhub/
+├── public/
+├── src/
+│   ├── app/
+│   ├── components/
+│   ├── context/
+│   ├── hooks/
+│   └── lib/
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── next.config.ts
+├── tsconfig.json
+└── README.md
+```
+
+*Adjust this illustrative structure to match the actual repository.*
+
+## Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd internhub
+```
+
+### 2. Install Dependencies
 
 ```bash
 npm install
-cp .env.example .env.local
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env.local` file in the project root.
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Replace the placeholder values with your own credentials.
+
+### 4. Run the Development Server
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000 in your browser.
 
-The app can be explored without credentials. Internship listings, saved roles, applications and application status changes use browser-local demo state and persist in localStorage. Authentication and Gemini analysis activate when their credentials are configured. This demo mode makes it possible to review the UI before connecting external services.
+## AI Integration
 
-## Configure Supabase
+InternHub integrates Google's Gemini AI to provide intelligent resume analysis and career recommendations.
 
-1. Create a project at https://supabase.com/dashboard.
-2. Open Project Settings → API and copy the Project URL and publishable key.
-3. Put them in `.env.local` as `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
-4. Open SQL Editor in Supabase and run `supabase/schema.sql`.
-5. In Authentication → URL Configuration, set the local site URL to `http://localhost:3000` and add your deployed URL after deployment.
-6. Restart `npm run dev` after changing environment variables.
+The AI Career Lab analyses user-provided resume information and technical skills to identify strengths, highlight skill gaps and suggest potential career paths.
 
-The signup page creates a Supabase Auth user. Email confirmation behavior depends on your Supabase Auth settings.
+The Gemini API key is stored as a server-side environment variable to protect sensitive credentials.
 
-## Configure Gemini
+## Database
 
-1. Create an API key in Google AI Studio: https://aistudio.google.com/app/apikey.
-2. Add `GEMINI_API_KEY=...` to `.env.local`.
-3. Optionally set `GEMINI_MODEL=gemini-3.5-flash`.
-4. Restart the dev server and open AI Career Lab.
+Supabase and PostgreSQL support:
+- Student profiles.
+- Internship listings.
+- Internship applications.
+- Saved internships.
+- Student skills.
+- Internship skill requirements.
+- Application logbook entries.
+- Resume analysis records.
 
-The key is only read by `src/app/api/ai/analyze/route.ts` on the server. Do not expose it through a `NEXT_PUBLIC_` variable or commit `.env.local`.
+## Deployment
 
-## Main routes
+The application is deployed using Vercel.
 
-| Route | Purpose |
-|---|---|
-| `/` | Public landing page |
-| `/signup` | Student account registration |
-| `/login` | Login |
-| `/dashboard` | Student overview |
-| `/internships` | Search and save internships; apply |
-| `/applications` | Track and update application status |
-| `/career-lab` | Gemini resume and skill analysis |
-| `/profile` | Student profile editor |
+**Live Application:** https://internhub-sepia.vercel.app/
 
-## Build and deploy
+## Future Enhancements
 
-```bash
-npm run build
-```
+- Recruiter dashboard and internship management.
+- Advanced internship recommendation engine.
+- Resume PDF upload and parsing.
+- Application status notifications.
+- Advanced analytics and career insights.
+- Improved mobile experience.
 
-Push the repository to GitHub, import it into Vercel, add the same environment variables in Vercel Project Settings → Environment Variables, and deploy. Add the Vercel production URL to Supabase Auth's allowed redirect/site URL configuration.
+## Author
 
-## Important implementation note
+**Tejas S. Shetty**
 
-This delivery is a working demo-first milestone starter. Supabase Auth and the Gemini server route are connected when configured. The internship, saved-role, application and profile screens currently use local demo state; the supplied SQL schema defines the secure database foundation for the next integration pass. Do not represent seeded dashboard figures or sample internship listings as live verified opportunities.
+Computer Science and Engineering Student
+
+Sahyadri College of Engineering & Management
+
+## License
+
+This project is developed for educational and academic purposes.
