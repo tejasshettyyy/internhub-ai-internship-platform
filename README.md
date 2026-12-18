@@ -49,7 +49,7 @@ The signup page creates a Supabase Auth user. Email confirmation behavior depend
 
 1. Create an API key in Google AI Studio: https://aistudio.google.com/app/apikey.
 2. Add `GEMINI_API_KEY=...` to `.env.local`.
-3. Optionally set `GEMINI_MODEL=gemini-2.5-flash`.
+3. Optionally set `GEMINI_MODEL=gemini-3.5-flash`.
 4. Restart the dev server and open AI Career Lab.
 
 The key is only read by `src/app/api/ai/analyze/route.ts` on the server. Do not expose it through a `NEXT_PUBLIC_` variable or commit `.env.local`.

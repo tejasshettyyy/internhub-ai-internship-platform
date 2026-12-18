@@ -6,7 +6,7 @@ export async function POST(request:Request){
   if(resume.length>18000)return NextResponse.json({error:"Resume text is too long. Keep it under 18,000 characters."},{status:400});
   const key=process.env.GEMINI_API_KEY;
   if(!key)return NextResponse.json({error:"Gemini is not configured. Add GEMINI_API_KEY to .env.local and restart the server."},{status:503});
-  const model=process.env.GEMINI_MODEL||"gemini-2.5-flash";
+  const model=process.env.GEMINI_MODEL||"gemini-3.5-flash";
   const prompt=`You are a practical university career coach. Analyse the resume text below for internship readiness. Return concise, useful Markdown with these sections: 1) Profile summary 2) Strongest skills 3) Missing or under-evidenced skills 4) Three specific resume improvements 5) Three suitable internship role types 6) A 30-day learning plan. Be constructive, do not invent experience, and distinguish evidence from assumptions. Student-listed skills: ${String(skills||"").slice(0,1000)}. Resume text:\n${resume}`;
   const response=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.35,maxOutputTokens:1400}}),cache:"no-store"});
   const data=await response.json();
